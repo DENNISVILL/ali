@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Ali ✦</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--gold-l:#f0dfa0;--deep:#08090e}
+html,body{width:100%;height:100%;background:var(--deep);font-family:'Inter',sans-serif;color:#fff;overflow:hidden;cursor:default}
+
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ── Screens ── */
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+.screen.active{opacity:1;pointer-events:all}
+
+/* ── Photo portrait ── */
+.photo-portrait{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid rgba(201,168,76,0.45);box-shadow:0 0 30px rgba(201,168,76,0.2),0 0 60px rgba(201,168,76,0.08);display:block;margin-bottom:16px;animation:fadeUp 1s 0.3s both}
+.photo-cine{width:100%;max-width:340px;height:180px;object-fit:cover;object-position:center;border-radius:6px;border:1px solid rgba(201,168,76,0.25);box-shadow:0 8px 32px rgba(0,0,0,0.6);display:block;margin:0 auto 20px;opacity:0;transition:opacity 0.8s}
+.photo-cine.visible{opacity:1}
+
+/* ── Intro ── */
+.orb-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+.orb{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 38% 38%,rgba(240,223,160,0.35),rgba(201,168,76,0.12) 50%,transparent 70%);border:1px solid rgba(201,168,76,0.3);box-shadow:0 0 60px rgba(201,168,76,0.18),0 0 120px rgba(201,168,76,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 0.4s,box-shadow 0.4s;animation:orbPulse 3s ease-in-out infinite;position:relative}
+.orb:hover{transform:scale(1.06);box-shadow:0 0 80px rgba(201,168,76,0.35),0 0 160px rgba(201,168,76,0.15)}
+.orb-name{font-family:'Great Vibes',cursive;font-size:clamp(3rem,12vw,5rem);background:linear-gradient(160deg,#f0dfa0,var(--gold),#a07830);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.orb-ring{position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(201,168,76,0.15);animation:ringRotate 12s linear infinite}
+.orb-ring2{position:absolute;inset:-24px;border-radius:50%;border:1px dashed rgba(201,168,76,0.08);animation:ringRotate 20s linear infinite reverse}
+.intro-label{font-size:0.65rem;letter-spacing:0.4em;color:rgba(201,168,76,0.6);text-transform:uppercase;margin-top:28px;opacity:0;animation:fadeUp 1s 1.2s forwards}
+.intro-hint{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(255,255,255,0.35);margin-top:10px;opacity:0;animation:fadeUp 1s 1.8s forwards}
+.tap-pulse{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:6px;animation:tapPulse 1.5s ease-in-out infinite}
+
+@keyframes orbPulse{0%,100%{box-shadow:0 0 60px rgba(201,168,76,0.18),0 0 120px rgba(201,168,76,0.08)}50%{box-shadow:0 0 80px rgba(201,168,76,0.28),0 0 180px rgba(201,168,76,0.12)}}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+@keyframes tapPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Cards ── */
+.card{max-width:500px;width:92%;padding:44px 38px;border:1px solid rgba(201,168,76,0.18);background:rgba(8,9,14,0.75);backdrop-filter:blur(16px);text-align:center;position:relative}
+.card::before,.card::after{content:'';position:absolute;width:24px;height:24px;border-color:rgba(201,168,76,0.5);border-style:solid}
+.card::before{top:10px;left:10px;border-width:1px 0 0 1px}
+.card::after{bottom:10px;right:10px;border-width:0 1px 1px 0}
+.card-num{font-size:0.6rem;letter-spacing:0.35em;color:rgba(201,168,76,0.55);text-transform:uppercase;margin-bottom:20px}
+.card-icon{font-size:2.4rem;display:block;margin-bottom:14px;animation:iconFloat 3s ease-in-out infinite}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,5vw,1.9rem);font-weight:600;color:var(--gold-l);margin-bottom:12px;line-height:1.3}
+.divider{width:36px;height:1px;background:var(--gold);margin:0 auto 20px;opacity:0.35}
+.card-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,3.5vw,1.12rem);color:rgba(255,255,255,0.75);line-height:1.9;margin-bottom:28px;min-height:120px}
+.card-text strong{color:var(--gold-l);font-style:normal;font-weight:600}
+.btn-nxt{display:inline-flex;align-items:center;gap:8px;padding:10px 26px;border:1px solid rgba(201,168,76,0.45);background:transparent;color:var(--gold);font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif}
+.btn-nxt:hover{background:var(--gold);color:#000}
+.btn-nxt:hover .arr{transform:translateX(4px)}
+.arr{transition:transform 0.3s}
+
+/* ── Final ── */
+.final-wrap{text-align:center;padding:24px;max-width:460px}
+.star-big{font-size:3rem;display:block;margin-bottom:18px;animation:starSpin 8s ease-in-out infinite}
+@keyframes starSpin{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+.final-title{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,10vw,4rem);background:linear-gradient(135deg,#f0dfa0,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px;line-height:1.2}
+.final-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;color:rgba(255,255,255,0.72);line-height:2}
+.final-sign{margin-top:30px;font-size:0.6rem;letter-spacing:0.35em;color:rgba(201,168,76,0.35);text-transform:uppercase}
+
+/* ── Dots ── */
+.dots{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:200}
+.d{width:5px;height:5px;border-radius:50%;background:rgba(201,168,76,0.2);transition:all 0.4s}
+.d.on{background:var(--gold);transform:scale(1.5)}
+
+/* ── Burst overlay ── */
+#burst{position:fixed;inset:0;z-index:5;pointer-events:none}
+
+/* ── Typewriter cursor ── */
+.cur{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:middle;animation:blink 0.8s step-end infinite;margin-left:1px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<canvas id="burst"></canvas>
+
+<!-- S0: Portada -->
+<div class="screen active" id="s0">
+  <div class="orb-wrap">
+    <img src="portada.jpeg" alt="Ali" class="photo-portrait">
+    <div class="orb" id="orbBtn">
+      <div class="orb-ring"></div>
+      <div class="orb-ring2"></div>
+      <span class="orb-name">Ali</span>
+    </div>
+    <p class="intro-label">✦ algo para ti ✦</p>
+    <p class="intro-hint"><span class="tap-pulse"></span>Toca para abrir</p>
+  </div>
+</div>
+
+<!-- S1 -->
+<div class="screen" id="s1">
+  <div class="card">
+    <p class="card-num">01 / 05</p>
+    <span class="card-icon">🌿</span>
+    <h2 class="card-title">Lo que veo cuando te veo</h2>
+    <div class="divider"></div>
+    <p class="card-text" data-text="Veo a alguien que estudia, trabaja y cuida a los suyos sin parar. Y aun así saca tiempo para la congregación, para los demás.\n\nNo es un esfuerzo pequeño.\nEs la cosa más admirable que he visto en una persona."></p>
+    <button class="btn-nxt" onclick="nextS()">Seguir <span class="arr">→</span></button>
+  </div>
+</div>
+
+<!-- S2 -->
+<div class="screen" id="s2">
+  <div class="card">
+    <p class="card-num">02 / 05</p>
+    <span class="card-icon">✨</span>
+    <h2 class="card-title">Esos ojos</h2>
+    <div class="divider"></div>
+    <p class="card-text" data-text="Los veo un poco apagados, sí.\nPero hay algo adentro que todavía no termina de apagarse.\n\nUn brillo quieto, esperando.\nY yo sé que ese brillo tiene razones para volver.\nMuchas razones."></p>
+    <button class="btn-nxt" onclick="nextS()">Seguir <span class="arr">→</span></button>
+  </div>
+</div>
+
+<!-- S3 -->
+<div class="screen" id="s3">
+  <div class="card">
+    <p class="card-num">03 / 05</p>
+    <span class="card-icon">📋</span>
+    <h2 class="card-title">Las solicitudes</h2>
+    <div class="divider"></div>
+    <p class="card-text" data-text="Sé que las cosas no salieron como esperabas. Y que eso cambió la forma en que algunos te ven.\n\nPero yo te conozco.\nY sé que tienes un potencial enorme, todavía sin mostrar.\n\nNo pares de mandar solicitudes. Las personas que te conocen de verdad saben lo que vales."></p>
+    <button class="btn-nxt" onclick="nextS()">Seguir <span class="arr">→</span></button>
+  </div>
+</div>
+
+<!-- S4 -->
+<div class="screen" id="s4">
+  <div class="card">
+    <p class="card-num">04 / 05</p>
+    <span class="card-icon">🎬</span>
+    <h2 class="card-title">Lo que aprendí</h2>
+    <div class="divider"></div>
+    <img src="cine.jpeg" alt="En el cine" class="photo-cine" id="photoCine">
+    <p class="card-text" data-text="Salir contigo, ver la película, escucharte...\nMe gustó más de lo que esperaba.\n\nEres la persona más ocupada e inteligente que conozco. Y eso que aprendí de ti ese día, me lo llevo guardado."></p>
+    <button class="btn-nxt" onclick="nextS()">Seguir <span class="arr">→</span></button>
+  </div>
+</div>
+
+<!-- S5: Final -->
+<div class="screen" id="s5">
+  <div class="final-wrap">
+    <span class="star-big">✦</span>
+    <h2 class="final-title">Fan número 1</h2>
+    <p class="final-text">
+      Me voy a quedar aquí, animándote.<br>
+      Mandando cosas bonitas hasta que te anime<br>
+      a llenar todas las solicitudes,<br>
+      a sacar ese potencial que tienes escondido.<br><br>
+      Porque verte crecer<br>
+      es de las cosas más bonitas que conozco.<br><br>
+      <em style="color:rgba(201,168,76,0.8);">Y te quiero mucho, Ali.</em>
+    </p>
+    <p class="final-sign">— Con admiración y afecto sincero —</p>
+  </div>
+</div>
+
+<!-- Progress dots -->
+<div class="dots">
+  <div class="d on"></div>
+  <div class="d"></div><div class="d"></div>
+  <div class="d"></div><div class="d"></div>
+  <div class="d"></div>
+</div>
+
+<script>
+// ─── NAVIGATION ───────────────────────────────────────────
+let cur = 0;
+const screens = document.querySelectorAll('.screen');
+const dotsEl  = document.querySelectorAll('.d');
+document.getElementById('orbBtn').addEventListener('click', nextS);
+
+let touchX0 = 0;
+document.addEventListener('touchstart', e => touchX0 = e.touches[0].clientX);
+document.addEventListener('touchend', e => { if (touchX0 - e.changedTouches[0].clientX > 50) nextS(); });
+
+function nextS() {
+    if (cur >= screens.length - 1) return;
+    burstTransition(() => {
+        screens[cur].classList.remove('active');
+        dotsEl[cur].classList.remove('on');
+        cur++;
+        screens[cur].classList.add('active');
+        dotsEl[cur].classList.add('on');
+        // Fade-in foto del cine si llegamos a esa pantalla
+        const photoCine = document.getElementById('photoCine');
+        if (photoCine && cur === 4) {
+            setTimeout(() => photoCine.classList.add('visible'), 300);
+        }
+        // Typewrite the card text
+        const p = screens[cur].querySelector('[data-text]');
+        if (p && !p._typed) typewrite(p, p.getAttribute('data-text'));
+    });
+}
+
+// ─── TYPEWRITER ───────────────────────────────────────────
+function typewrite(el, text) {
+    el._typed = true;
+    el.innerHTML = '';
+    const cur = document.createElement('span');
+    cur.className = 'cur';
+    el.appendChild(cur);
+    let i = 0;
+    const chars = text.split('');
+    function tick() {
+        if (i >= chars.length) { cur.remove(); return; }
+        const ch = chars[i++];
+        if (ch === '\n') {
+            cur.before(document.createElement('br'));
+        } else {
+            const s = document.createElement('span');
+            s.textContent = ch;
+            s.style.opacity = '0';
+            s.style.transition = 'opacity 0.15s';
+            cur.before(s);
+            requestAnimationFrame(() => s.style.opacity = '1');
+        }
+        setTimeout(tick, ch === '.' || ch === ',' ? 60 : 18);
+    }
+    tick();
+}
+
+// ─── BURST TRANSITION ─────────────────────────────────────
+const bCanvas = document.getElementById('burst');
+const bCtx    = bCanvas.getContext('2d');
+let bW, bH, bParts = [], burstRunning = false;
+
+function resizeBurst() {
+    bW = bCanvas.width  = window.innerWidth;
+    bH = bCanvas.height = window.innerHeight;
+}
+resizeBurst();
+window.addEventListener('resize', resizeBurst);
+
+class BPart {
+    constructor(x, y) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 6;
+        this.x  = x; this.y  = y;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.r  = 1.5 + Math.random() * 3;
+        this.alpha = 1;
+        this.gold = Math.random() > 0.4;
+        this.decay = 0.022 + Math.random() * 0.015;
+    }
+    update() { this.x += this.vx; this.y += this.vy; this.vy += 0.08; this.alpha -= this.decay; }
+    draw() {
+        bCtx.save();
+        bCtx.globalAlpha = Math.max(0, this.alpha);
+        bCtx.fillStyle = this.gold ? '#c9a84c' : '#fff';
+        bCtx.beginPath();
+        bCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.restore();
+    }
+}
+
+function burstTransition(cb) {
+    if (burstRunning) return;
+    burstRunning = true;
+    const cx = bW / 2, cy = bH / 2;
+    bParts = [];
+    for (let i = 0; i < 120; i++) bParts.push(new BPart(cx, cy));
+    let called = false;
+
+    function frame() {
+        bCtx.clearRect(0, 0, bW, bH);
+        bParts.forEach(p => { p.update(); p.draw(); });
+        bParts = bParts.filter(p => p.alpha > 0);
+        if (!called && bParts.length < 90) { called = true; cb(); }
+        if (bParts.length > 0) requestAnimationFrame(frame);
+        else { bCtx.clearRect(0, 0, bW, bH); burstRunning = false; }
+    }
+    requestAnimationFrame(frame);
+}
+
+// ─── BG CANVAS: Aurora + Stars + Shooting Stars ───────────
+const bgC = document.getElementById('bg');
+const bgX = bgC.getContext('2d');
+let W, H, stars = [], shooters = [];
+
+function resize() {
+    W = bgC.width  = window.innerWidth;
+    H = bgC.height = window.innerHeight;
+    stars = Array.from({length:130}, () => ({
+        x: Math.random()*W, y: Math.random()*H,
+        r: 0.3 + Math.random()*1.1,
+        a: 0.06 + Math.random()*0.3,
+        tw: Math.random()*Math.PI*2
+    }));
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Shooting star
+class Shooter {
+    constructor() { this.reset(); }
+    reset() {
+        this.x  = Math.random() * W * 0.7;
+        this.y  = Math.random() * H * 0.35;
+        this.vx = 4 + Math.random() * 5;
+        this.vy = 1.5 + Math.random() * 2.5;
+        this.len = 80 + Math.random() * 100;
+        this.alpha = 0;
+        this.life  = 0;
+        this.maxLife = 60 + Math.floor(Math.random() * 40);
+        this.delay = Math.floor(Math.random() * 400);
+        this.active = false;
+    }
+    update() {
+        if (this.delay > 0) { this.delay--; return; }
+        this.active = true;
+        this.life++;
+        const t = this.life / this.maxLife;
+        this.alpha = t < 0.3 ? t/0.3 : t > 0.7 ? (1-t)/0.3 : 1;
+        this.alpha *= 0.7;
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.life >= this.maxLife) this.reset();
+    }
+    draw() {
+        if (!this.active || this.alpha <= 0) return;
+        const grad = bgX.createLinearGradient(this.x - this.vx*6, this.y - this.vy*6, this.x, this.y);
+        grad.addColorStop(0, `rgba(240,223,160,0)`);
+        grad.addColorStop(1, `rgba(240,223,160,${this.alpha})`);
+        bgX.save();
+        bgX.strokeStyle = grad;
+        bgX.lineWidth = 1.5;
+        bgX.beginPath();
+        bgX.moveTo(this.x - this.vx*8, this.y - this.vy*8);
+        bgX.lineTo(this.x, this.y);
+        bgX.stroke();
+        bgX.restore();
+    }
+}
+for (let i = 0; i < 4; i++) shooters.push(new Shooter());
+
+// Aurora blobs
+const blobs = [
+    {x:0.25, y:0.2, r:0.45, h:220, s:0.0007, phase:0},
+    {x:0.75, y:0.6, r:0.4,  h:280, s:0.0009, phase:2},
+    {x:0.5,  y:0.8, r:0.35, h:200, s:0.0006, phase:4},
+];
+
+function bgLoop(ts) {
+    bgX.clearRect(0, 0, W, H);
+
+    // Aurora
+    blobs.forEach(b => {
+        const phase = ts * b.s + b.phase;
+        const cx = W * b.x + Math.sin(phase * 0.7) * W * 0.06;
+        const cy = H * b.y + Math.cos(phase * 0.5) * H * 0.04;
+        const r  = Math.min(W, H) * b.r;
+        const g  = bgX.createRadialGradient(cx, cy, 0, cx, cy, r);
+        const hue = b.h + Math.sin(phase * 0.3) * 20;
+        g.addColorStop(0,   `hsla(${hue},70%,35%,0.07)`);
+        g.addColorStop(0.5, `hsla(${hue+30},60%,25%,0.04)`);
+        g.addColorStop(1,   `transparent`);
+        bgX.fillStyle = g;
+        bgX.fillRect(0, 0, W, H);
+    });
+
+    // Stars
+    const t = ts * 0.001;
+    stars.forEach(s => {
+        const a = s.a * (0.5 + 0.5 * Math.sin(t * 0.9 + s.tw));
+        bgX.save();
+        bgX.globalAlpha = a;
+        bgX.fillStyle = '#fff';
+        bgX.beginPath();
+        bgX.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgX.fill();
+        bgX.restore();
+    });
+
+    // Floating gold dust
+    if (!bgLoop.dust) {
+        bgLoop.dust = Array.from({length:55}, () => ({
+            x: Math.random()*W, y: Math.random()*H,
+            vy: -(0.1+Math.random()*0.3), vx: (Math.random()-0.5)*0.15,
+            r: 0.4+Math.random()*1.2,
+            a:0, ma:0.1+Math.random()*0.35,
+            life:0, ml:200+Math.random()*180
+        }));
+    }
+    bgLoop.dust.forEach(p => {
+        p.life++; p.x+=p.vx; p.y+=p.vy;
+        const pf = p.life/p.ml;
+        p.a = pf<0.2? (pf/0.2)*p.ma : pf>0.75? ((1-pf)/0.25)*p.ma : p.ma;
+        if (p.life>=p.ml||p.y<-5) { p.life=0; p.x=Math.random()*W; p.y=H+5; }
+        bgX.save(); bgX.globalAlpha=p.a; bgX.fillStyle='#c9a84c';
+        bgX.beginPath(); bgX.arc(p.x,p.y,p.r,0,Math.PI*2); bgX.fill(); bgX.restore();
+    });
+
+    // Shooting stars
+    shooters.forEach(s => { s.update(); s.draw(); });
+
+    requestAnimationFrame(bgLoop);
+}
+requestAnimationFrame(bgLoop);
+</script>
+</body>
+</html>
